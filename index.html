@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Theorem at Dawn - an original bilingual visual novel demo."
+    />
+    <meta name="theme-color" content="#071222" />
+    <title>Theorem at Dawn</title>
+    <link rel="preload" href="assets/images/observatory.webp" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="title-screen" class="title-screen" aria-label="Title screen">
+        <div class="title-backdrop" aria-hidden="true"></div>
+        <div class="title-vignette" aria-hidden="true"></div>
+
+        <header class="title-header">
+          <p class="brand-mark">PROOF / 01</p>
+          <div class="language-switch" aria-label="Language">
+            <button class="lang-button is-active" data-lang="ja" type="button">
+              JP
+            </button>
+            <span>/</span>
+            <button class="lang-button" data-lang="en" type="button">EN</button>
+          </div>
+        </header>
+
+        <div class="title-content">
+          <p class="eyebrow" data-ui="originalDemo">ORIGINAL VISUAL NOVEL DEMO</p>
+          <h1>
+            <span class="title-ja">夜明けの定理</span>
+            <span class="title-en">THEOREM AT DAWN</span>
+          </h1>
+          <p class="title-copy" data-ui="titleCopy">
+            廃止前夜の天文台。止まったはずの受信機が、町の未来を告げ始める。
+          </p>
+
+          <aside class="demo-notice" aria-label="Demo usage notice">
+            <strong data-ui="noticeTitle">SAMPLE / 非商用</strong>
+            <span data-ui="noticeCopy">
+              個人のVibe Coding実験用サンプルです。背景・人物画像はすべてAI生成であり、商用目的ではありません。物語・人物設定もAIが演示用に創作した架空の内容で、現実の人物・団体・場所・出来事とは一切関係ありません。
+            </span>
+          </aside>
+
+          <div class="title-actions">
+            <button id="start-button" class="primary-button" type="button">
+              <span data-ui="start">はじめから</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button id="continue-button" class="text-button" type="button" hidden>
+              <span data-ui="continue">つづきから</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="title-footer">
+          <p data-ui="titleMeta">BILINGUAL SHORT STORY / APPROX. 8 MIN</p>
+          <p>ORIGINAL DEMO · 2026</p>
+        </footer>
+      </section>
+
+      <section id="game-screen" class="game-screen" aria-label="Visual novel" hidden>
+        <div class="scene" aria-hidden="true">
+          <div id="background-a" class="background-layer is-visible"></div>
+          <div id="background-b" class="background-layer"></div>
+          <div class="scene-grade"></div>
+          <div class="scene-grain"></div>
+        </div>
+
+        <header class="game-header">
+          <div>
+            <p class="brand-mark">PROOF / 01</p>
+            <p id="chapter-label" class="chapter-label"></p>
+          </div>
+          <div class="game-header-actions">
+            <div class="language-switch game-language" aria-label="Language">
+              <button class="lang-button is-active" data-lang="ja" type="button">
+                JP
+              </button>
+              <span>/</span>
+              <button class="lang-button" data-lang="en" type="button">EN</button>
+            </div>
+            <button
+              id="fullscreen-button"
+              class="icon-button"
+              type="button"
+              aria-label="Fullscreen"
+              title="Fullscreen"
+            >
+              <span aria-hidden="true">⌗</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="character-stage" class="character-stage" aria-hidden="true">
+          <figure id="portrait-a" class="portrait portrait-left">
+            <img src="assets/images/character-a.webp" alt="" />
+            <figcaption>A</figcaption>
+          </figure>
+          <figure id="portrait-b" class="portrait portrait-right">
+            <img src="assets/images/character-b.webp" alt="" />
+            <figcaption>B</figcaption>
+          </figure>
+        </div>
+
+        <div id="choice-panel" class="choice-panel" hidden>
+          <p class="choice-kicker" data-ui="choose">選択してください</p>
+          <div id="choice-list" class="choice-list"></div>
+        </div>
+
+        <div class="game-bottom">
+          <nav class="tool-rail" aria-label="Game controls">
+            <button id="history-button" type="button" data-ui="history">履歴</button>
+            <button id="back-button" type="button" data-ui="back">選択へ</button>
+            <button id="restart-button" type="button" data-ui="restart">最初から</button>
+            <button id="auto-button" type="button" data-ui="auto">オート</button>
+          </nav>
+
+          <button id="dialogue-box" class="dialogue-box" type="button">
+            <span class="dialogue-index" id="dialogue-index">001</span>
+            <span class="dialogue-content">
+              <span id="speaker-name" class="speaker-name"></span>
+              <span id="dialogue-text" class="dialogue-text"></span>
+            </span>
+            <span id="advance-indicator" class="advance-indicator" aria-hidden="true">
+              <span></span>
+            </span>
+          </button>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="ending-screen" class="ending-screen" hidden>
+        <div class="ending-content">
+          <p class="eyebrow" data-ui="ending">ENDING</p>
+          <p id="ending-number" class="ending-number"></p>
+          <h2 id="ending-title"></h2>
+          <p id="ending-copy"></p>
+          <div class="ending-actions">
+            <button id="ending-restart-button" class="primary-button" type="button">
+              <span data-ui="playAgain">もう一度読む</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button id="title-button" class="text-button" type="button">
+              <span data-ui="returnTitle">タイトルへ</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="history-dialog" class="history-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">LOG / TRANSCRIPT</p>
+          <h2 data-ui="historyTitle">会話履歴</h2>
+        </div>
+        <button id="close-history-button" class="close-button" type="button">
+          <span data-ui="close">閉じる</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <ol id="history-list" class="history-list"></ol>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">This demo requires JavaScript.</p>
+    </noscript>
+
+    <script src="script.js"></script>
+  </body>
+</html>
